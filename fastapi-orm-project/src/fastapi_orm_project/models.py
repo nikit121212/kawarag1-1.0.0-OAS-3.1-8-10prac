@@ -1,28 +1,19 @@
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
-from database import Base
-
+from .database import Base
 
 class Role(Base):
-    """Таблица ролей"""
     __tablename__ = "roles"
-
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(50), unique=True, nullable=False)
-
-    # Связь с пользователями
+    id = Column(Integer, primary_key=True)
+    name = Column(String, unique=True, nullable=False)
     users = relationship("User", back_populates="role")
 
-
 class User(Base):
-    """Таблица пользователей"""
     __tablename__ = "users"
-
     id = Column(Integer, primary_key=True, index=True)
-    name = Column(String(100), nullable=False)
-    email = Column(String(100), unique=True, nullable=False)
-    is_active = Column(Boolean, default=True)
+    name = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
     role_id = Column(Integer, ForeignKey("roles.id"), nullable=False)
+    is_active = Column(Boolean, default=True)
 
-    # Связь с ролями
     role = relationship("Role", back_populates="users")

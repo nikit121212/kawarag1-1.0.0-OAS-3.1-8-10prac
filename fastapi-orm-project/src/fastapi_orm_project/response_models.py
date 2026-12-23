@@ -19,12 +19,14 @@ class RoleResponse(RoleBase):
 
 class UserBase(BaseModel):
     name: str
-    email: str
+    email: Optional[str] = None
     is_active: bool = True
 
 
 class UserCreate(UserBase):
-    role_name: str  # Название роли для создания
+    role_name: str
+    password: str
+
 
 
 class UserUpdate(BaseModel):
@@ -40,3 +42,16 @@ class UserResponse(UserBase):
 
     class Config:
         from_attributes = True
+
+class UserCreateAuth(BaseModel):
+    name: str
+    password: str
+    role_name: str
+
+class UserLogin(BaseModel):
+    name: str
+    password: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
